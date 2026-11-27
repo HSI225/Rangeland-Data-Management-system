@@ -39,6 +39,7 @@ public class LoginServlet extends HttpServlet {
                     ServletUtil.redirect(response, "login.html?error=invalid");
                     
                 }
+                else{
 
                 HttpSession session = request.getSession();
                 session.setAttribute("userId", result.getInt("user_id"));
@@ -50,6 +51,9 @@ public class LoginServlet extends HttpServlet {
                 if (PasswordUtil.needsUpgrade(result.getString("password"))) {
                     upgradeLegacyPassword(connection, result.getInt("user_id"), password);
                 }
+                
+                }response.sendRedirect("dashboard.jsp");
+                
                 
             }
         } catch (SQLException exception) {

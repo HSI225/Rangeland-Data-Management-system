@@ -7,8 +7,8 @@
 <!-- the Compile on Save feature is turned off for the project. -->
 <!-- You can turn off the Compile on Save (or Deploy on Save) setting -->
 <!-- in the project's Project Properties dialog box.-->
-<project name="Eiseb_RDMS_v5last" default="default" basedir=".">
-    <description>Builds, tests, and runs the project Eiseb RDMS v5last.</description>
+<project name="Farm_Rangeland_Data_Management_System" default="default" basedir=".">
+    <description>Builds, tests, and runs the project Farm Rangeland Data Management System.</description>
     <import file="nbproject/build-impl.xml"/>
     <!--
 

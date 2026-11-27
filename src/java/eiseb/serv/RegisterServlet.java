@@ -20,6 +20,7 @@ public class RegisterServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         request.setCharacterEncoding("UTF-8");
+        
         String fullname = ServletUtil.trim(request.getParameter("fullname"));
         String username = ServletUtil.trim(request.getParameter("username"));
         String role = ServletUtil.trim(request.getParameter("role"));
@@ -33,14 +34,18 @@ public class RegisterServlet extends HttpServlet {
         }
         if (!password.equals(confirmPassword)) {
             ServletUtil.redirect(response, "register.html?error=mismatch");
+            return;
 
         }
         if (password.length() < 4) {
             ServletUtil.redirect(response, "register.html?error=weak");
+            return;
            
         }
         if (!username.matches(USERNAME_PATTERN)) {
             ServletUtil.redirect(response, "register.html?error=username");
+            return;
+           
             
         }
         if (!("staff".equals(role) || "admin".equals(role) || "manager".equals(role))) {
@@ -62,6 +67,8 @@ public class RegisterServlet extends HttpServlet {
 
                 if (statement.executeUpdate() > 0) {
                     ServletUtil.redirect(response, "login.html?registered=true");
+                    return;
+                    
                 } else {
                     ServletUtil.redirect(response, "register.html?error=failed");
                 }
@@ -80,7 +87,7 @@ public class RegisterServlet extends HttpServlet {
     }
 
     private boolean usernameExists(Connection connection, String username) throws SQLException {
-        String sql = "SELECT FROM users WHERE username = ?";
+        String sql = "SELECT 1 FROM users WHERE username = ?";
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, username);
             try (ResultSet result = statement.executeQuery()) {
